@@ -1,0 +1,31 @@
+# Unity generated folders
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+/Recordings/
+
+# IDE and editor files
+.vs/
+.idea/
+.vscode/
+
+# Visual Studio / Unity generated project files
+*.csproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.pidb
+*.booproj
+
+# Build and debugging files
+*.pdb
+sysinfo.txt
+
+# Archives
+*.zip
