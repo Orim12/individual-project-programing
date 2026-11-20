@@ -45,6 +45,14 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
+    void FixedUpdate()
+    {
+        if (Gamestats.Waves == 11)
+        {
+            SceneManager.LoadScene("win");
+        }
+    }
+
     public void ActivateShieldBoost(float duration)
     {
         if (duration <= 0f)
@@ -76,11 +84,6 @@ public class PlayerManager : MonoBehaviour
         if (ui != null)
         {
             ui.SetHealth(Health);
-        }
-
-        if (Gamestats.Waves == 6)
-        {
-            SceneManager.LoadScene("win");
         }
 
         if (Health <= 0)
