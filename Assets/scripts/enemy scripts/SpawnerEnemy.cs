@@ -21,8 +21,8 @@ public class SpawnerEnemy : MonoBehaviour
     public int StartingEnemies = 5;
     public float TimeBetweenWaves = 3f;
 
-    private int CurrentWave = 0;
-    private int EnemiesAlive = 0;
+    private int currentWave = 0;
+    private int enemiesAlive = 0;
     private bool nextWaveScheduled;
 
 
@@ -66,11 +66,11 @@ public class SpawnerEnemy : MonoBehaviour
     void StartNextWave()
     {
         nextWaveScheduled = false;
-        CurrentWave++;
+        currentWave++;
 
         if (Ui != null)
         {
-            Ui.SetWaves(CurrentWave);
+            Ui.SetWaves(currentWave);
         }
         else
         {
@@ -79,7 +79,7 @@ public class SpawnerEnemy : MonoBehaviour
 
         // Wave 1 uses startingEnemies, every wave after that adds enemiesAddedPerWave.
         int enemiesToSpawn =
-            StartingEnemies + (CurrentWave - 1);
+            StartingEnemies + (currentWave - 1);
 
         for (int i = 0; i < enemiesToSpawn; i++)
         {
@@ -140,21 +140,21 @@ public class SpawnerEnemy : MonoBehaviour
         }
 
         // Track the enemy so we know when the wave is cleared.
-        EnemiesAlive++;
+        enemiesAlive++;
     }
 
     // Called by Enemy.Die() when an enemy is destroyed.
     public void EnemyDied()
     {
-        if (EnemiesAlive <= 0)
+        if (enemiesAlive <= 0)
         {
             return;
         }
 
-        EnemiesAlive--;
+        enemiesAlive--;
 
         // Last enemy of the wave is gone: schedule the next wave once.
-        if (EnemiesAlive == 0 && !nextWaveScheduled)
+        if (enemiesAlive == 0 && !nextWaveScheduled)
         {
             nextWaveScheduled = true;
             Invoke(

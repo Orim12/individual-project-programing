@@ -78,6 +78,11 @@ public class PlayerManager : MonoBehaviour
             Ui.SetHealth(Health);
         }
 
+        if (GameStats.Waves == 6)
+        {
+            SceneManager.LoadScene("win");
+        }
+
         if (Health <= 0)
         {
             //set waves

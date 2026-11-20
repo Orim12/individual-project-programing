@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Speedboost : MonoBehaviour
 {
-    private const float BoostDuration = 30f;
+    private const float boostDuration = 30f;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -13,7 +13,7 @@ public class Speedboost : MonoBehaviour
             return;
         }
 
-        playerMovement.ActivateSpeedBoost(BoostDuration);
+        playerMovement.ActivateSpeedBoost(boostDuration);
         Destroy(gameObject);
     }
 }

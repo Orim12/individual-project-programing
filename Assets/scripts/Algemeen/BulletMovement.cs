@@ -5,7 +5,7 @@ using UnityEngine;
 // which is why the bullet prefab should be rotated to face its firing direction.
 public class BulletMovement : MonoBehaviour
 {
-     public float Speed = 10f;
+    public float Speed = 10f;
 
     void Update()
     {

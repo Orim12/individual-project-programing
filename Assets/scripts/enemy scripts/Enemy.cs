@@ -18,10 +18,10 @@ public class Enemy : MonoBehaviour
     [Header("Movement")]
     public float MoveSpeed = 3f;
 
-    [SerializeField] private GameObject DeathEffectPrefab;
+    [SerializeField] private GameObject deathEffectPrefab;
 
-    private Rigidbody Rb;
-    private Transform Player;
+    private Rigidbody rb;
+    private Transform player;
     private bool hasDied;
 
     void Start()
@@ -39,13 +39,13 @@ public class Enemy : MonoBehaviour
 
     private void Awake()
     {
-        Rb = GetComponent<Rigidbody>();
+        rb = GetComponent<Rigidbody>();
 
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
         if (playerObject != null)
         {
-            Player = playerObject.transform;
+            player = playerObject.transform;
         }
         else
         {
@@ -55,11 +55,11 @@ public class Enemy : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (Player == null || Rb == null)
+        if (player == null || rb == null)
             return;
 
         // Get direction towards the player
-        Vector3 direction = Player.position - Rb.position;
+        Vector3 direction = player.position - rb.position;
 
         // Keep movement horizontal
         direction.y = 0f;
@@ -70,18 +70,18 @@ public class Enemy : MonoBehaviour
 
             // Move using Rigidbody velocity.
             // This allows the enemy to physically push the player.
-            Rb.linearVelocity = new Vector3(
+            rb.linearVelocity = new Vector3(
                 direction.x * MoveSpeed,
-                Rb.linearVelocity.y,
+                rb.linearVelocity.y,
                 direction.z * MoveSpeed
             );
         }
         else
         {
             // Stop horizontal movement when very close
-            Rb.linearVelocity = new Vector3(
+            rb.linearVelocity = new Vector3(
                 0f,
-                Rb.linearVelocity.y,
+                rb.linearVelocity.y,
                 0f
             );
         }
@@ -121,11 +121,11 @@ public class Enemy : MonoBehaviour
             Item.Drop(ItemDrop, transform.position);
         }
 
-        if (DeathEffectPrefab != null)
+        if (deathEffectPrefab != null)
         {
             Transform effectTransform = Parent != null ? Parent : transform;
             GameObject fx = Instantiate(
-                DeathEffectPrefab,
+                deathEffectPrefab,
                 effectTransform.position,
                 effectTransform.rotation
             );

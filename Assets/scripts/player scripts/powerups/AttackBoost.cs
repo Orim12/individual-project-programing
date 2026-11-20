@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AttackBoost : MonoBehaviour
 {
-    private const float BoostDuration = 30f;
+    private const float boostDuration = 30f;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -18,7 +18,7 @@ public class AttackBoost : MonoBehaviour
             return;
         }
 
-        playerShooting.ActivateAttackBoost(BoostDuration);
+        playerShooting.ActivateAttackBoost(boostDuration);
         Destroy(gameObject);
     }
 }

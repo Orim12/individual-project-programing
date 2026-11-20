@@ -7,11 +7,11 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     public float PlayerSpeed = 5f;
-    PlayerInput PlayerInput;
-    PlayerShooting PlayerShooting;
-    InputAction AttackAction;
 
-    private Vector2 Movement;
+    private PlayerInput playerInput;
+    private PlayerShooting playerShooting;
+    private InputAction attackAction;
+    private Vector2 movement;
     private Rigidbody rb;
     private float speedBoostTimeRemaining;
     private float normalPlayerSpeed;
@@ -19,24 +19,24 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        PlayerInput = GetComponent<PlayerInput>();
+        playerInput = GetComponent<PlayerInput>();
         normalPlayerSpeed = PlayerSpeed;
 
         // Only our own action map is enabled, so other UI/player maps stay off.
         InputSystem.actions.Disable();
-        PlayerInput.currentActionMap?.Enable();
+        playerInput.currentActionMap?.Enable();
 
         // Cache the Attack action so we can poll it later.
-        if (PlayerInput != null && PlayerInput.actions != null)
+        if (playerInput != null && playerInput.actions != null)
         {
-            AttackAction = PlayerInput.actions.FindAction("Player/Attack", false);
+            attackAction = playerInput.actions.FindAction("Player/Attack", false);
         }
     }
 
     void FixedUpdate()
     {
         // Map the 2D input to the XZ plane (y is ignored, we do not jump).
-        Vector3 move = new Vector3(Movement.x, 0f, Movement.y);
+        Vector3 move = new Vector3(movement.x, 0f, movement.y);
 
         // Move the Rigidbody instead of transform.position so physics stays in control.
         rb.MovePosition(
@@ -83,12 +83,12 @@ public class PlayerMovement : MonoBehaviour
     void UpdateShooting()
     {
         // Look the first time and cache it.
-        if (PlayerShooting == null)
+        if (playerShooting == null)
         {
-            PlayerShooting = GetComponentInChildren<PlayerShooting>();
+            playerShooting = GetComponentInChildren<PlayerShooting>();
         }
 
-        if (PlayerShooting == null)
+        if (playerShooting == null)
         {
             Debug.LogWarning("PlayerShooting not found on player.", this);
             return;
@@ -96,13 +96,13 @@ public class PlayerMovement : MonoBehaviour
 
         // Polled every frame instead of driven by an OnAttack message: PlayerInput sends
         // that message once per press, so it cannot express "keep firing while held".
-        PlayerShooting.IsShooting = AttackAction != null && AttackAction.IsPressed();
+        playerShooting.IsShooting = attackAction != null && attackAction.IsPressed();
     }
 
     // Called by PlayerInput when the Move action reports a new value.
     void OnMove(InputValue value)
     {
-        Movement = value.Get<Vector2>();
+        movement = value.Get<Vector2>();
     }
 
     // Rotates the player so it always faces the mouse cursor on the ground plane.
