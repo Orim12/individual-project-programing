@@ -12,7 +12,7 @@ public class SpawnerEnemy : MonoBehaviour
     public GameObject EnemyPrefab;
     public GameObject SpecialEnemy;
     [Range(0f, 1f)]
-    [SerializeField] private float SpecialChance = 0.1f; // 10%
+    [SerializeField] private float specialChance = 0.1f; // 10%
 
     [Header("Spawn Settings")]
     public string SpawnCubeTag = "SpawnCube";
@@ -27,23 +27,23 @@ public class SpawnerEnemy : MonoBehaviour
 
 
     // The spawn points found by FindSpawnCubes.
-    private List<Transform> SpawnCubes = new List<Transform>();
+    private List<Transform> spawnCubes = new List<Transform>();
 
-    private PlayingUi Ui;
+    private PlayingUi ui;
 
     void Start()
     {
         FindSpawnCubes();
 
         // Without at least one spawn cube nothing can spawn, so log it and stop.
-        if (SpawnCubes.Count == 0)
+        if (spawnCubes.Count == 0)
         {
             Debug.LogError("No spawn cubes found! Make sure your cubes have the 'SpawnCube' tag.");
             return;
         }
-        if (Ui == null)
+        if (ui == null)
         {
-            Ui = Object.FindAnyObjectByType<PlayingUi>();
+            ui = Object.FindAnyObjectByType<PlayingUi>();
         }
 
         StartNextWave();
@@ -51,14 +51,14 @@ public class SpawnerEnemy : MonoBehaviour
 
     void FindSpawnCubes()
     {
-        SpawnCubes.Clear();
+        spawnCubes.Clear();
 
         // Only direct children of this GameObject are considered spawn points.
         foreach (Transform child in transform)
         {
             if (child.CompareTag(SpawnCubeTag))
             {
-                SpawnCubes.Add(child);
+                spawnCubes.Add(child);
             }
         }
     }
@@ -68,9 +68,9 @@ public class SpawnerEnemy : MonoBehaviour
         nextWaveScheduled = false;
         currentWave++;
 
-        if (Ui != null)
+        if (ui != null)
         {
-            Ui.SetWaves(currentWave);
+            ui.SetWaves(currentWave);
         }
         else
         {
@@ -89,21 +89,21 @@ public class SpawnerEnemy : MonoBehaviour
 
     void SpawnEnemy()
     {
-        if (SpawnCubes.Count == 0)
+        if (spawnCubes.Count == 0)
         {
             Debug.LogError("There are no spawn cubes!");
             return;
         }
 
         // Pick a random spawn cube
-        int randomIndex = Random.Range(0, SpawnCubes.Count);
+        int randomIndex = Random.Range(0, spawnCubes.Count);
 
-        Transform randomCube = SpawnCubes[randomIndex];
+        Transform randomCube = spawnCubes[randomIndex];
 
         GameObject chosen;
         bool ItemDrop = false;
 
-        if (Random.value < SpecialChance)
+        if (Random.value < specialChance)
         {
             chosen = SpecialEnemy;
             ItemDrop = true;

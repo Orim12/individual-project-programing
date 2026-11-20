@@ -9,7 +9,7 @@ public class DeathUi : MonoBehaviour
 
     void Start()
     {
-        Wave.text = GameStats.Waves.ToString();
-        Death.text = GameStats.Deaths.ToString();
+        Wave.text = Gamestats.Waves.ToString();
+        Death.text = Gamestats.Deaths.ToString();
     }
 }

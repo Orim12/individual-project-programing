@@ -7,25 +7,25 @@ public class PlayerManager : MonoBehaviour
     [Header("Health")]
     public int Health = 5;
     public string IgnoreCollisionTag = "IgnoreEnemyDamage";
-    private PlayingUi Ui;
+    private PlayingUi ui;
     public bool ShieldBoost = false;
     private float shieldBoostTimeRemaining;
 
     void Start()
     {
         // Auto-find UI if not assigned in Inspector
-        if (Ui == null)
+        if (ui == null)
         {
-            Ui = Object.FindAnyObjectByType<PlayingUi>();
+            ui = Object.FindAnyObjectByType<PlayingUi>();
         }
 
-        if (Ui != null)
+        if (ui != null)
         {
-            Ui.SetHealth(Health);
+            ui.SetHealth(Health);
         }
         else
         {
-            Debug.LogError("PlayingUi reference not found! Assign it in the Inspector or ensure a PlayingUi exists in the scene.");
+            Debug.LogError("Playingui reference not found! Assign it in the Inspector or ensure a Playingui exists in the scene.");
         }
     }
 
@@ -73,12 +73,12 @@ public class PlayerManager : MonoBehaviour
         // Any other collision counts as damage
         Health--;
 
-        if (Ui != null)
+        if (ui != null)
         {
-            Ui.SetHealth(Health);
+            ui.SetHealth(Health);
         }
 
-        if (GameStats.Waves == 6)
+        if (Gamestats.Waves == 6)
         {
             SceneManager.LoadScene("win");
         }

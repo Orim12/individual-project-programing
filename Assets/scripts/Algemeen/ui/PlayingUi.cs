@@ -10,8 +10,8 @@ public class PlayingUi : MonoBehaviour
 
     void Start()
     {
-        GameStats.Reset(); // fresh run
-        EnemiesDead.text = GameStats.Deaths.ToString();
+        Gamestats.Reset(); // fresh run
+        EnemiesDead.text = Gamestats.Deaths.ToString();
     }
 
     public void SetHealth(int Health)
@@ -21,13 +21,13 @@ public class PlayingUi : MonoBehaviour
 
     public void SetDeaths()
     {
-        GameStats.Deaths++;
-        EnemiesDead.text = GameStats.Deaths.ToString();
+        Gamestats.Deaths++;
+        EnemiesDead.text = Gamestats.Deaths.ToString();
     }
 
     public void SetWaves(int Waves)
     {
-        GameStats.Waves = Waves;
+        Gamestats.Waves = Waves;
         Wave.text = Waves.ToString();
     }
 }

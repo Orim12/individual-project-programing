@@ -6,7 +6,7 @@ public class Enemy : MonoBehaviour
 {
     public SpawnerEnemy Spawner;
     public bool ItemDrop = false;
-    private PlayingUi Ui;
+    private PlayingUi ui;
     private ItemDrop Item;
 
     public Transform Parent;
@@ -26,9 +26,9 @@ public class Enemy : MonoBehaviour
 
     void Start()
     {
-        if (Ui == null)
+        if (ui == null)
         {
-            Ui = Object.FindAnyObjectByType<PlayingUi>();
+            ui = Object.FindAnyObjectByType<PlayingUi>();
         }
 
         if (Item == null)
@@ -137,9 +137,9 @@ public class Enemy : MonoBehaviour
             Spawner.EnemyDied();
         }
 
-        if (Ui != null)
+        if (ui != null)
         {
-            Ui.SetDeaths();
+            ui.SetDeaths();
         }
         else
         {
