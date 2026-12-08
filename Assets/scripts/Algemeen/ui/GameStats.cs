@@ -12,18 +12,3 @@ public class Gamestats : ScriptableObject
         Deaths = 0;
     }
 }
-
-
-// using UnityEngine;
-
-// public class GameStats : ScriptableObject
-// {
-//     public static int Waves;
-//     public static int Deaths;
-
-//     public static void Reset()
-//     {
-//         Waves = 0;
-//         Deaths = 0;
-//     }
-// }
